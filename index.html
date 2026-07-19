@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
-/* Hallmark · genre: modern-minimal · macrostructure: Bento Grid · theme: Cobalt · enrichment: none · nav: wordmark + skip action (sticky) · footer: Ft2 inline */
+/* Hallmark · genre: modern-minimal · macrostructure: Bento Grid · theme: Cobalt · enrichment: none · nav: wordmark + Candidates/History tabs + skip action (sticky) · footer: Ft2 inline */
 :root {
   color-scheme: light;
   --color-paper:      oklch(98.5% 0.004 250);
@@ -48,6 +48,34 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); fon
 }
 .nav-skip:hover { background: oklch(60% 0.16 25 / 0.08); }
 .nav-skip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.skip-form { margin: 0 0 0 auto; }
+
+.tabs-inline { display: flex; gap: var(--space-lg); margin-left: var(--space-xl); }
+.tab-link {
+  background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--color-muted);
+  font: 500 .88rem var(--font-body); cursor: pointer; padding: .3rem 0;
+}
+.tab-link:hover { color: var(--color-ink); }
+.tab-link.is-active { color: var(--color-accent); border-color: var(--color-accent); font-weight: 600; }
+.tab-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.view { display: none; }
+.view.is-active { display: block; }
+.view-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 var(--space-md); }
+.view-heading h2 { font-family: var(--font-display); font-size: 1.15rem; color: var(--color-ink); margin: 0; }
+.view-heading .meta-mono { color: var(--color-muted); }
+.hist-full { display: flex; flex-direction: column; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: #fff; overflow: hidden; margin-bottom: var(--space-xl); }
+.hist-full-row {
+  display: flex; align-items: center; gap: var(--space-md); padding: .85rem var(--space-lg);
+  border-bottom: 1px solid var(--color-rule); flex-wrap: wrap;
+}
+.hist-full-row:last-child { border-bottom: 0; }
+.hist-full-row .date { font-family: var(--font-mono); font-size: .8rem; color: var(--color-muted); width: 7rem; flex: none; }
+.hist-full-row .name { font-weight: 500; color: var(--color-ink); }
+.hist-full-row.is-skip .name { color: var(--color-muted); font-weight: 400; }
+.hist-full-row .plan { margin-left: auto; font-size: .84rem; color: var(--color-accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.hist-full-row .plan:hover { border-color: currentColor; }
+.hist-full-row .plan:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .hero-fixed { padding: var(--space-lg) 0 var(--space-xl); max-width: 62ch; }
 .hero-fixed .eyebrow {
@@ -106,7 +134,11 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); fon
 <div class="wrap">
   <div class="nav">
     <span class="wordmark">Star Harvester</span>
-    <form method="POST" action="/skip" onsubmit="return confirm('Skip tonight? No repo will be cloned; this closes out the run for the night.');" style="margin:0;">
+    <nav class="tabs-inline" aria-label="View">
+      <button class="tab-link is-active" data-target="v-candidates" type="button">Candidates</button>
+      <button class="tab-link" data-target="v-history" type="button">History</button>
+    </nav>
+    <form class="skip-form" method="POST" action="/skip" onsubmit="return confirm('Skip tonight? No repo will be cloned; this closes out the run for the night.');">
       <button class="nav-skip" type="submit">Skip tonight</button>
     </form>
   </div>
@@ -117,6 +149,7 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); fon
     <p>One repo ships tonight. Pick a card, or let the top star-count auto-win at the cutoff.</p>
   </header>
 
+  <section id="v-candidates" class="view is-active">
   <section class="bento">
     <article class="cell cell--featured span-2x2">
       <div>
@@ -133,55 +166,55 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); fon
 
     <article class="cell span-1x1">
       <h3>another/project <span class="meta-mono">★ 1,880</span></h3>
-      <p class="desc">Sample description — candidate 2 of 10.</p>
+      <p class="desc">A lightweight event-sourcing library for building auditable state machines in TypeScript.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>a-third/candidate <span class="meta-mono">★ 1,204</span></h3>
-      <p class="desc">Sample description — candidate 3 of 10.</p>
+      <p class="desc">CLI for tailing multiple Kubernetes clusters' logs in one merged, color-coded stream.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>fourth/repo <span class="meta-mono">★ 980</span></h3>
-      <p class="desc">Sample description — candidate 4 of 10.</p>
+      <p class="desc">Self-hosted alternative to Notion's database views, built on SQLite + htmx.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>fifth/repo <span class="meta-mono">★ 845</span></h3>
-      <p class="desc">Sample description — candidate 5 of 10.</p>
+      <p class="desc">Rust crate for zero-copy parsing of Protobuf wire format on embedded targets.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>sixth/repo <span class="meta-mono">★ 790</span></h3>
-      <p class="desc">Sample description — candidate 6 of 10.</p>
+      <p class="desc">Browser extension that summarizes long GitHub PR threads into a single timeline.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>seventh/repo <span class="meta-mono">★ 712</span></h3>
-      <p class="desc">Sample description — candidate 7 of 10.</p>
+      <p class="desc">Terminal UI for reviewing and bulk-merging Dependabot PRs across an org.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>eighth/repo <span class="meta-mono">★ 664</span></h3>
-      <p class="desc">Sample description — candidate 8 of 10.</p>
+      <p class="desc">Static-analysis linter that flags accidental N+1 queries in Django ORM code.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>ninth/repo <span class="meta-mono">★ 601</span></h3>
-      <p class="desc">Sample description — candidate 9 of 10.</p>
+      <p class="desc">Minimal state-management library for Svelte with time-travel debugging built in.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
     <article class="cell span-1x1">
       <h3>tenth/repo <span class="meta-mono">★ 588</span></h3>
-      <p class="desc">Sample description — candidate 10 of 10.</p>
+      <p class="desc">Local-first note-taking app that syncs via CRDTs over WebRTC, no server required.</p>
       <div class="actions"><form method="POST" action="/choose" style="margin:0;"><button class="btn btn--primary" type="submit">Choose</button></form></div>
     </article>
 
@@ -198,21 +231,40 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); fon
         <div class="ph-row"><span>3. Sample Launch C</span></div>
       </div>
     </article>
-
-    <article class="cell span-2x1">
-      <h3>History <span class="meta-mono">newest first</span></h3>
-      <div class="hist-list">
-        <div class="hist-row"><span>2026-07-17 &middot; owner/repo-name</span><a href="#" style="color:var(--color-accent); text-decoration:none;">plan</a></div>
-        <div class="hist-row"><span style="color:var(--color-muted);">2026-07-16 &middot; skipped</span><span></span></div>
-      </div>
-    </article>
   </section>
 
   <div class="band">
     <div><div class="label">Nothing worth building tonight?</div><div class="cutoff">Use "Skip tonight" in the top bar — closes out the run, no clone.</div></div>
   </div>
+  </section>
+
+  <section id="v-history" class="view">
+    <div class="view-heading">
+      <h2>History</h2>
+      <span class="meta-mono">newest first</span>
+    </div>
+    <div class="hist-full">
+      <div class="hist-full-row"><span class="date">2026-07-18</span><span class="name">owner/repo-name</span><span class="meta-mono">★ 4,120 &middot; TypeScript</span><a class="plan" href="#">business-plan.md</a></div>
+      <div class="hist-full-row"><span class="date">2026-07-17</span><span class="name">another/project</span><span class="meta-mono">★ 1,880 &middot; Python</span><a class="plan" href="#">business-plan.md</a></div>
+      <div class="hist-full-row is-skip"><span class="date">2026-07-16</span><span class="name">skipped — nothing worth building</span></div>
+      <div class="hist-full-row"><span class="date">2026-07-15</span><span class="name">a-third/candidate</span><span class="meta-mono">★ 1,204 &middot; Go</span><a class="plan" href="#">business-plan.md</a></div>
+      <div class="hist-full-row is-skip"><span class="date">2026-07-14</span><span class="name">skipped — nothing worth building</span></div>
+      <div class="hist-full-row"><span class="date">2026-07-13</span><span class="name">fourth/repo</span><span class="meta-mono">★ 980 &middot; Rust</span><a class="plan" href="#">business-plan.md</a></div>
+    </div>
+  </section>
 
   <div class="footer"><span>Star Harvester</span><span>Choose before cutoff, or the top star-count wins automatically.</span></div>
 </div>
+
+<script>
+document.querySelectorAll('.tab-link').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-link').forEach(function (b) { b.classList.remove('is-active'); });
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+    document.getElementById(btn.dataset.target).classList.add('is-active');
+  });
+});
+</script>
 </body>
 </html>
